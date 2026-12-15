@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connecting to Content Bots</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<h1>Connecting your TikTok account</h1>
+<p id="msg">Sending you back to Content Bots…</p>
+</main>
+<script>
+  // TikTok cannot redirect to localhost, so this page forwards the login
+  // result (code and state) to the Content Bots app running locally.
+  // The app verifies `state` before using the code.
+  var target = "http://localhost:3000/api/tiktok/callback";
+  var q = window.location.search;
+  if (q && q.length > 1) {
+    window.location.replace(target + q);
+  } else {
+    document.getElementById("msg").textContent =
+      "No login details were received. Close this tab and try connecting again.";
+  }
+</script>
+</body>
+</html>
